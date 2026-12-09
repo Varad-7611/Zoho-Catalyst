@@ -1,69 +1,279 @@
-# Live Cricket Score
+# 🏏 Live Cricket Score – Cloud-Deployed & Cost-Optimized Application
 
-A cricket scores website with a static HTML, CSS, and JavaScript frontend and a Python Flask API. The API reads match and scorecard data from Cricbuzz through RapidAPI.
+A lightweight live cricket score application built using **HTML, CSS, JavaScript, and Python Flask**, integrating real-time cricket match data through the Cricbuzz API (RapidAPI).
 
-## Live deployment
+But this project goes beyond displaying cricket scores.
 
-- **Frontend (Catalyst Slate):** https://cricket-frontend-lmzgzuds.onslate.in
-- **Backend (Catalyst AppSail):** https://cricket-api-50047246450.development.catalystappsail.in
-- **Health check:** https://cricket-api-50047246450.development.catalystappsail.in/health
-- **Catalyst project:** `cricket`, Development environment
-- **AppSail service:** `cricket-api` (Python 3.12)
+The main focus is building and deploying a production-oriented backend infrastructure using **Zoho Catalyst, automated CI/CD, cloud monitoring, and MCP-powered infrastructure management through OpenAI Codex.**
 
-The `/health` endpoint returns a small JSON response when the API is running. The API also exposes routes for live, recent, and upcoming matches, commentary, match details, and scorecards. See `cricket-api/app.py` for the route list.
+The objective was to explore how cloud infrastructure can be deployed, monitored, and managed efficiently while optimizing operational costs.
 
-## Project layout
+---
 
-```text
-cricket-api/
-  app.py                 Flask API
-  requirements.txt       Python packages
-  static/                Static assets packaged with the backend
-  templates/             Flask templates packaged with the backend
-  OPERATIONS.md          Deployment and operations notes
-.github/workflows/
-  deploy-catalyst.yml    GitHub Actions deployment workflow
+## 🌐 Live Deployment
+
+| Component | Deployment |
+|---|---|
+| Frontend | [Catalyst Slate](https://cricket-frontend-lmzgzuds.onslate.in) |
+| Backend API | [Catalyst AppSail](https://cricket-api-50047246450.development.catalystappsail.in) |
+| API Health Check | [Check API Status](https://cricket-api-50047246450.development.catalystappsail.in/health) |
+| Cloud Platform | Zoho Catalyst |
+| Environment | Development |
+
+---
+
+## 🚀 What Makes This Project Different?
+
+Most basic cricket score applications focus only on fetching and displaying match information.
+
+I took this project further by implementing a cloud deployment and infrastructure management workflow.
+
+### 1. Cloud Deployment with Zoho Catalyst
+
+- Deployed the frontend independently using **Catalyst Slate**.
+- Hosted the Python Flask backend using **Catalyst AppSail**.
+- Configured the application to run in the required cloud environment.
+- Managed backend deployment independently from frontend deployment.
+- Used environment variables to securely manage external API credentials.
+
+### 2. Automated CI/CD with GitHub Actions
+
+Implemented an automated deployment pipeline connecting GitHub with Zoho Catalyst.
+
+- Configured GitHub Actions to deploy backend changes automatically when changes are pushed to the `main` branch.
+- Integrated Catalyst CLI authentication using GitHub Actions Secrets.
+- Added manual deployment support through GitHub Actions.
+- Implemented post-deployment health checks.
+- Automatically validates the backend `/health` endpoint after deployment.
+- Prevents successful pipeline completion when the health check fails.
+
+**Result:** Reduced manual deployment effort and established a repeatable deployment process.
+
+### 3. MCP-Powered Cloud Management Using Codex
+
+One of the most interesting parts of this project is the integration of **Zoho Catalyst MCP with OpenAI Codex**.
+
+Instead of depending entirely on manual cloud-console operations, I connected the Catalyst MCP server to Codex and authorized access to my Catalyst account.
+
+This enables AI-assisted infrastructure operations through supported MCP tools.
+
+Key implementation highlights:
+
+- Connected Zoho Catalyst MCP to Codex.
+- Authenticated the MCP server with my Catalyst account.
+- Configured the appropriate Zoho data center.
+- Enabled Codex to inspect available Catalyst projects and supported service information.
+- Used AI-assisted workflows to interact with cloud infrastructure and troubleshoot deployment-related issues.
+
+This demonstrates how Model Context Protocol (MCP) can connect AI development tools with real cloud infrastructure management systems.
+
+### 4. Cost Optimization & On-Demand Infrastructure
+
+A major objective was to avoid unnecessary cloud resource consumption.
+
+- Configured the AppSail deployment with the intended runtime and server configuration.
+- Used the platform's instance management and scaling capabilities to avoid keeping unnecessary compute resources active, where supported by the configured scaling policy.
+- Designed the deployment around demand-driven resource utilization.
+- Used lightweight Flask APIs to minimize backend overhead.
+
+**Key idea:** Use cloud resources according to application demand rather than unnecessarily maintaining continuously active infrastructure.
+
+This approach helps reduce avoidable compute consumption and makes the deployment more cost-conscious.
+
+### 5. Cloud Monitoring & Health Checks
+
+Implemented backend monitoring using Zoho Catalyst.
+
+- Monitored AppSail instances through Catalyst Console.
+- Used the `/health` endpoint to verify backend availability.
+- Checked application execution history and instance analytics.
+- Used Catalyst Logs to investigate backend errors and deployment issues.
+- Monitored the frontend separately through Catalyst Slate.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, Flask |
+| External API | Cricbuzz API (RapidAPI) |
+| Cloud Platform | Zoho Catalyst |
+| Frontend Hosting | Catalyst Slate |
+| Backend Hosting | Catalyst AppSail |
+| CI/CD | GitHub Actions |
+| AI Development | OpenAI Codex |
+| AI Infrastructure Integration | Model Context Protocol (MCP) |
+| Monitoring | Catalyst AppSail Analytics, Catalyst Logs |
+| Security | Environment Variables, GitHub Actions Secrets |
+
+---
+
+## ✨ Application Features
+
+- Live cricket match information.
+- Recent and upcoming match listings.
+- Match details and scorecards.
+- Ball-by-ball commentary.
+- Flask REST API architecture.
+- Independent frontend and backend deployment.
+- Backend health monitoring.
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[User / Browser] --> B[Catalyst Slate]
+    B --> C[Python Flask API]
+    C --> D[Cricbuzz API - RapidAPI]
+
+    E[GitHub Repository] --> F[GitHub Actions]
+    F --> G[Catalyst CLI]
+    G --> H[Catalyst AppSail]
+
+    I[OpenAI Codex] <--> J[Zoho Catalyst MCP]
+    J <--> K[Catalyst Management]
+
+    H --> L[AppSail Instances]
+    L --> M[Analytics & Logs]
+    N[Health Check] --> H
 ```
 
-The frontend is hosted separately on Slate. The deployed AppSail service needs the RapidAPI credentials as runtime environment variables named `RAPIDAPI_KEY` and `RAPIDAPI_HOST`.
+**Architecture explanation:**
 
-## Automatic deployment from GitHub
+1. Users access the frontend hosted on Catalyst Slate.
+2. The frontend communicates with the Flask backend hosted on AppSail.
+3. The backend retrieves cricket information through the Cricbuzz API.
+4. GitHub Actions automates backend deployment to Catalyst.
+5. Codex connects to Catalyst through MCP for supported infrastructure management operations.
+6. AppSail analytics, logs, and health checks support operational monitoring.
 
-The workflow at `.github/workflows/deploy-catalyst.yml` is configured to deploy the AppSail backend when changes under `cricket-api/` (or the workflow itself) are pushed to `main`. It can also be started manually from the repository's **Actions** tab using **Run workflow**. After deployment, it requests `/health` and fails the job if the endpoint does not return success.
+---
 
-To connect the repository to Catalyst:
+## 📂 Project Structure
 
-1. Add a Catalyst CLI authentication token to GitHub as the Actions secret `CATALYST_TOKEN` (**Settings → Secrets and variables → Actions**). Never put the token in this README or in source code.
-2. Keep `RAPIDAPI_KEY` and `RAPIDAPI_HOST` configured securely in the AppSail runtime environment in Catalyst. The deployment package must not contain `.env` or a secret-filled `app-config.json`.
-3. Push the backend change to `main`, or run the workflow manually. Check the GitHub Actions job output and then open `/health` above.
+```text
+Live-Cricket-Score/
+│
+├── cricket-api/
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── static/
+│   ├── templates/
+│   └── OPERATIONS.md
+│
+├── .github/
+│   └── workflows/
+│       └── deploy-catalyst.yml
+│
+└── README.md
+```
 
-The GitHub workflow deploys to Catalyst **Development**. To deploy to Production, first create a separate reviewed workflow/environment with the correct Catalyst project and secret configuration; do not simply change the existing Development IDs without checking them.
+---
 
-## Catalyst MCP connection
+## ⚙️ Local Installation
 
-Catalyst MCP is the assistant's authenticated connection to Catalyst management tools. It lets Codex inspect Catalyst projects and, where supported, read service information and logs. It is separate from the GitHub Actions deployment: **Actions deploys through the Catalyst CLI and `CATALYST_TOKEN`; it does not deploy through MCP.**
+### Prerequisites
 
-Authorize the Catalyst by Zoho MCP server in Codex using the correct Zoho data center for the Catalyst account. Once authorized, the assistant can use the available `CatalystbyZoho_*` tools for supported read or management operations. MCP authorization does not replace GitHub repository secrets and should not be copied into the repository.
+- Python 3.12
+- Git
+- RapidAPI account with Cricbuzz API access
 
-## Monitoring
+### 1. Clone the repository
 
-For this Python AppSail backend, use **Catalyst Console → project `cricket` → AppSail → `cricket-api` → Instances**. The AppSail instance view provides request and instance analytics, execution history, and links to logs. The `/health` endpoint is suitable for a basic availability check and is also used by the GitHub deployment workflow after a deploy.
+```bash
+git clone YOUR_REPOSITORY_URL
+cd Live-Cricket-Score
+```
 
-Catalyst's APM feature is for supported Catalyst Functions (Java and Node.js); it does not provide function APM traces for this Python AppSail service. Use AppSail analytics and Catalyst Logs for this backend. The Slate frontend is hosted separately, so check its deployment status in the Slate section of the Catalyst Console.
-
-## Local development
-
-Use Python 3.12. From the repository root in PowerShell:
+### 2. Create a virtual environment
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r cricket-api/requirements.txt
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r cricket-api/requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file inside the `cricket-api` directory.
+
+```env
+RAPIDAPI_KEY=your_rapidapi_key
+RAPIDAPI_HOST=cricbuzz-cricket.p.rapidapi.com
+```
+
+Never commit your actual API credentials.
+
+### 5. Start the Flask application
+
+```bash
 python cricket-api/app.py
 ```
 
-Before starting the app, create a local `.env` containing `RAPIDAPI_KEY=your_key` and `RAPIDAPI_HOST=cricbuzz-cricket.p.rapidapi.com`. Replace `your_key` with your own RapidAPI key. Do not commit `.env` or put a real key in an example file.
+The backend will run locally using the configured Flask port.
 
-## Files to commit
+---
 
-Commit the source, dependency list, frontend assets, deployment workflow, and documentation. Do not commit `.env`, `cricket-api/app-config.json` when it contains credentials, API tokens, virtual environments, Python caches, or generated dependency bundles. Review `git status` before committing so intended source files are not accidentally omitted or deleted.
+## 🔐 Deployment Configuration
+
+To configure automated deployment:
+
+1. Generate a Catalyst CLI authentication token.
+2. Add `CATALYST_TOKEN` to GitHub Actions Secrets.
+3. Configure `RAPIDAPI_KEY` and `RAPIDAPI_HOST` in the AppSail runtime environment.
+4. Push backend changes to the `main` branch.
+5. Open GitHub Actions and monitor the deployment workflow.
+6. Verify deployment using the `/health` endpoint.
+
+**Security considerations:**
+
+- API credentials are stored outside the source code.
+- GitHub Actions Secrets protect deployment authentication.
+- Production and Development environments should have separate deployment configurations.
+- Sensitive configuration files must never be committed.
+
+---
+
+## 📊 Engineering Highlights
+
+| Area | Implementation |
+|---|---|
+| Backend Development | Python Flask REST APIs |
+| Cloud Architecture | Independent frontend and backend hosting |
+| Automation | GitHub Actions CI/CD |
+| Infrastructure Integration | Zoho Catalyst MCP + Codex |
+| Deployment Validation | Automated health checks |
+| Monitoring | AppSail analytics and Catalyst Logs |
+| Cost Awareness | Demand-based resource utilization |
+| API Integration | Cricbuzz through RapidAPI |
+| Security | Secrets and environment-based configuration |
+
+---
+
+## 🎯 Key Learnings
+
+Through this project, I gained practical experience in:
+
+- Deploying Python applications to cloud infrastructure.
+- Designing independent frontend and backend deployment workflows.
+- Implementing CI/CD pipelines using GitHub Actions.
+- Integrating MCP with an AI development assistant.
+- Managing cloud infrastructure through AI-assisted workflows.
+- Monitoring deployed services and investigating runtime issues.
+- Understanding cloud instance scaling and infrastructure cost optimization.
+- Managing API credentials securely in production-oriented environments.
+
+---
+
+---
+
+**Built to explore more than application development — combining backend engineering, cloud infrastructure, CI/CD automation, AI-assisted operations, and cost-conscious deployment.**
