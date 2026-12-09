@@ -1,4 +1,4 @@
-# 🏏 Live Cricket Score – Cloud-Deployed & Cost-Optimized Application
+# 🏏 Live Cricket Score – *AI-Powered Cloud Infrastructure & DevOps Automation*
 
 A lightweight live cricket score application built using **HTML, CSS, JavaScript, and Python Flask**, integrating real-time cricket match data through the Cricbuzz API (RapidAPI).
 
